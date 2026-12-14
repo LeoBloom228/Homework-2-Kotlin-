@@ -8,11 +8,11 @@ fun main() {
     println("Спасибо за игру!")
 }
 
-// Считывает целое число из консоли; повторяет запрос до тех пор, пока введённые данные не окажутся корректными
+// Reads an integer from the console; asks again until the input is valid
 fun readInt(prompt: String, min: Int, max: Int): Int {
     while (true) {
         print(prompt)
-        val number = readlnOrNull()?.trim()?.toIntOrNull()
+        val number = readlnOrNull()?.trim()?.toIntOrNull()   // String? -> Int?
         if (number != null && number in min..max) {
             return number
         }
@@ -20,7 +20,7 @@ fun readInt(prompt: String, min: Int, max: Int): Int {
     }
 }
 
-// Возвращает пару (максимальное число, количество попыток)
+// Returns Pair(max number, number of attempts)
 fun chooseDifficulty(): Pair<Int, Int> {
     println()
     println("Выберите уровень сложности:")
@@ -41,7 +41,7 @@ fun chooseDifficulty(): Pair<Int, Int> {
 }
 
 fun playGame(maxNumber: Int, maxAttempts: Int) {
-    val secret = Random.nextInt(0, maxNumber + 1)   // верхняя граница не включена
+    val secret = Random.nextInt(0, maxNumber + 1)   // upper bound is exclusive
     println("Я загадал число от 0 до $maxNumber. У вас $maxAttempts попыток.")
 
     for (attempt in 1..maxAttempts) {
